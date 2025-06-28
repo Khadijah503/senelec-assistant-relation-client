@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
-import { Camera, MapPin, Zap, AlertTriangle, Phone, FileText, Upload } from 'lucide-react';
+import { Camera, MapPin, Zap, CreditCard, Wrench, Siren, FileText, Upload } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 interface ClaimsSubmissionProps {
@@ -28,10 +28,42 @@ const ClaimsSubmission = ({ userLocation, onSubmitSuccess }: ClaimsSubmissionPro
   const { toast } = useToast();
 
   const claimTypes = [
-    { id: 'panne', icon: Zap, title: 'Panne électrique', color: 'bg-red-100 text-red-700', priority: 'Urgente' },
-    { id: 'compteur', icon: AlertTriangle, title: 'Problème compteur', color: 'bg-orange-100 text-orange-700', priority: 'Élevée' },
-    { id: 'facturation', icon: Phone, title: 'Facturation', color: 'bg-blue-100 text-blue-700', priority: 'Normale' },
-    { id: 'branchement', icon: FileText, title: 'Nouvelle connexion', color: 'bg-green-100 text-green-700', priority: 'Normale' },
+    { 
+      id: 'panne', 
+      icon: Zap, 
+      title: 'Panne électrique', 
+      description: 'Coupure de courant',
+      color: 'bg-gradient-to-br from-red-100 to-red-200 text-red-700 border-red-200', 
+      iconColor: 'text-red-600',
+      priority: 'Urgente' 
+    },
+    { 
+      id: 'facturation', 
+      icon: CreditCard, 
+      title: 'Problème facturation', 
+      description: 'Facture anormale',
+      color: 'bg-gradient-to-br from-blue-100 to-blue-200 text-blue-700 border-blue-200', 
+      iconColor: 'text-blue-600',
+      priority: 'Normale' 
+    },
+    { 
+      id: 'compteur', 
+      icon: Wrench, 
+      title: 'Maintenance compteur', 
+      description: 'Dysfonctionnement',
+      color: 'bg-gradient-to-br from-orange-100 to-orange-200 text-orange-700 border-orange-200', 
+      iconColor: 'text-orange-600',
+      priority: 'Élevée' 
+    },
+    { 
+      id: 'urgence', 
+      icon: Siren, 
+      title: 'Urgence électrique', 
+      description: 'Danger immédiat',
+      color: 'bg-gradient-to-br from-purple-100 to-purple-200 text-purple-700 border-purple-200', 
+      iconColor: 'text-purple-600',
+      priority: 'Urgente' 
+    },
   ];
 
   const handleTypeSelect = (type: any) => {
@@ -84,27 +116,38 @@ const ClaimsSubmission = ({ userLocation, onSubmitSuccess }: ClaimsSubmissionPro
         <p className="text-gray-600 text-sm">Décrivez votre problème, nous vous aiderons rapidement</p>
       </div>
 
-      {/* Type de réclamation */}
+      {/* Type de réclamation avec icônes expressives */}
       <Card>
         <CardHeader>
           <CardTitle className="text-lg">Type de problème *</CardTitle>
+          <CardDescription>Choisissez le type qui correspond à votre situation</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-4">
             {claimTypes.map((type) => (
               <button
                 key={type.id}
                 onClick={() => handleTypeSelect(type)}
-                className={`p-3 rounded-lg border-2 transition-all ${
+                className={`p-4 rounded-xl border-2 transition-all duration-200 ${
                   formData.type === type.id 
-                    ? 'border-blue-500 bg-blue-50' 
-                    : 'border-gray-200 hover:border-gray-300'
+                    ? `border-blue-500 bg-blue-50 shadow-md scale-105` 
+                    : `border-gray-200 hover:border-gray-300 hover:shadow-sm ${type.color}`
                 }`}
               >
-                <div className={`w-10 h-10 rounded-full ${type.color} flex items-center justify-center mx-auto mb-2`}>
-                  <type.icon className="w-5 h-5" />
+                <div className="flex items-center space-x-4">
+                  <div className={`w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center border-2 border-white`}>
+                    <type.icon className={`w-6 h-6 ${type.iconColor}`} />
+                  </div>
+                  <div className="flex-1 text-left">
+                    <h3 className="font-semibold text-sm">{type.title}</h3>
+                    <p className="text-xs opacity-75">{type.description}</p>
+                  </div>
+                  {formData.type === type.id && (
+                    <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
+                      <span className="text-white text-xs">✓</span>
+                    </div>
+                  )}
                 </div>
-                <p className="text-sm font-medium">{type.title}</p>
               </button>
             ))}
           </div>
@@ -164,7 +207,7 @@ const ClaimsSubmission = ({ userLocation, onSubmitSuccess }: ClaimsSubmissionPro
           </div>
 
           {userLocation && (
-            <div className="flex items-center space-x-2 text-sm text-green-600">
+            <div className="flex items-center space-x-2 text-sm text-green-600 bg-green-50 p-2 rounded-lg">
               <MapPin className="w-4 h-4" />
               <span>Position GPS détectée: {userLocation.lat.toFixed(4)}, {userLocation.lng.toFixed(4)}</span>
             </div>
