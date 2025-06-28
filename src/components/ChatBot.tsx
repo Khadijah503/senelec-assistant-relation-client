@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Send, Mic, MicOff, Bot, User, Volume2 } from 'lucide-react';
+import { Send, Mic, MicOff, Bot, User, Volume2, MapPin } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 interface Message {
@@ -15,7 +15,11 @@ interface Message {
   language?: 'fr' | 'wol' | 'en';
 }
 
-const ChatBot = () => {
+interface ChatBotProps {
+  userLocation: {lat: number, lng: number} | null;
+}
+
+const ChatBot = ({ userLocation }: ChatBotProps) => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
@@ -72,19 +76,22 @@ const ChatBot = () => {
         panne: 'Je comprends que vous avez une panne électrique. Puis-je avoir votre numéro de compteur et votre localisation exacte ? Je vais créer un ticket prioritaire.',
         facture: 'Pour les questions de facturation, je peux vous aider à comprendre votre facture ou signaler une anomalie. Quel est le problème spécifique ?',
         compteur: 'Problème de compteur détecté. Pouvez-vous décrire le dysfonctionnement ? Je vais programmer une visite technique.',
-        default: 'Je suis là pour vous aider avec vos questions sur l\'électricité, la facturation ou les pannes. Pouvez-vous me donner plus de détails ?',
+        location: userLocation ? `Je vois que vous êtes localisé à ${userLocation.lat.toFixed(4)}, ${userLocation.lng.toFixed(4)}. Cela m'aide à mieux vous orienter vers l'équipe technique de votre secteur.` : 'Pour une assistance optimale, activez votre géolocalisation.',
+        default: 'Je suis là pour vous aider avec vos questions sur l\'électricité, la facturation ou les pannes. Pour déposer une réclamation formelle, utilisez l\'onglet "Déposer". Pouvez-vous me donner plus de détails ?',
       },
       wol: {
         panne: 'Deggoon naa ne am nga problème ak courant bi. Balé muma numéro compteur bi ak sa adresse ? Dinaa def ticket bu baax.',
         facture: 'Ngir facture bi, mën naa ko wax ci problème bi. Lan la ñu wax ci facture bi ?',
         compteur: 'Problème compteur bi degoon naa ko. Wax maa lan la am ? Dinaa woyy technicien.',
-        default: 'Mën naa la dim ak questions yu bari ak courant, facture wala panne. Wax maa lu gën ci sa problème bi.',
+        location: userLocation ? `Gis naa ne fi nga nekk: ${userLocation.lat.toFixed(4)}, ${userLocation.lng.toFixed(4)}. Loolu dafa ma dim ngir woyyal la équipe technique bu am ci sa zone.` : 'Ngir jëfandikoo bu baax, dugg sa géolocalisation.',
+        default: 'Mën naa la dim ak questions yu bari ak courant, facture wala panne. Ngir déposer réclamation bu bees, jëfandikoo onglet "Déposer". Wax maa lu gën ci sa problème bi.',
       },
       en: {
         panne: 'I understand you have a power outage. Can I have your meter number and exact location? I will create a priority ticket.',
         facture: 'For billing questions, I can help you understand your bill or report an issue. What is the specific problem?',
         compteur: 'Meter problem detected. Can you describe the malfunction? I will schedule a technical visit.',
-        default: 'I\'m here to help with your electricity, billing or outage questions. Can you give me more details?',
+        location: userLocation ? `I can see you're located at ${userLocation.lat.toFixed(4)}, ${userLocation.lng.toFixed(4)}. This helps me direct you to the right technical team for your area.` : 'For optimal assistance, please enable your geolocation.',
+        default: 'I\'m here to help with your electricity, billing or outage questions. To file a formal complaint, use the "Submit" tab. Can you give me more details?',
       }
     };
 
@@ -94,6 +101,8 @@ const ChatBot = () => {
       return responses[lang].facture;
     } else if (input.includes('compteur') || input.includes('meter')) {
       return responses[lang].compteur;
+    } else if (input.includes('position') || input.includes('location') || input.includes('où')) {
+      return responses[lang].location;
     } else {
       return responses[lang].default;
     }
@@ -132,12 +141,18 @@ const ChatBot = () => {
       {/* Header */}
       <div className="bg-white border-b p-4 flex justify-between items-center">
         <div className="flex items-center space-x-2">
-          <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
-            <Bot className="w-5 h-5 text-white" />
-          </div>
+          <img src="/lovable-uploads/999a2cb0-209d-428f-a431-d33cce240e43.png" alt="Senelec" className="w-8 h-8" />
           <div>
-            <h1 className="font-semibold">Assistant Senelec</h1>
-            <p className="text-xs text-green-600">En ligne</p>
+            <h1 className="font-semibold">Assistant Senelec IA</h1>
+            <div className="flex items-center space-x-2">
+              <p className="text-xs text-green-600">En ligne</p>
+              {userLocation && (
+                <div className="flex items-center text-xs text-blue-600">
+                  <MapPin className="w-3 h-3 mr-1" />
+                  <span>GPS activé</span>
+                </div>
+              )}
+            </div>
           </div>
         </div>
         
@@ -164,12 +179,12 @@ const ChatBot = () => {
           >
             <div className={`flex items-start space-x-2 max-w-[80%] ${message.sender === 'user' ? 'flex-row-reverse space-x-reverse' : ''}`}>
               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                message.sender === 'user' ? 'bg-blue-600' : 'bg-gray-300'
+                message.sender === 'user' ? 'bg-blue-600' : 'bg-gradient-to-r from-purple-600 to-orange-500'
               }`}>
                 {message.sender === 'user' ? (
                   <User className="w-4 h-4 text-white" />
                 ) : (
-                  <Bot className="w-4 h-4 text-gray-600" />
+                  <Bot className="w-4 h-4 text-white" />
                 )}
               </div>
               

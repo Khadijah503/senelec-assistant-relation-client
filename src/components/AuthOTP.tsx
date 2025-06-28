@@ -75,11 +75,13 @@ const AuthOTP = ({ onAuthSuccess }: AuthOTPProps) => {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <div className="mx-auto w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mb-4">
-            <Shield className="w-8 h-8 text-white" />
+          <div className="mx-auto w-20 h-20 bg-gradient-to-r from-purple-600 to-orange-500 rounded-full flex items-center justify-center mb-4 p-1">
+            <div className="w-full h-full bg-white rounded-full flex items-center justify-center">
+              <img src="/lovable-uploads/999a2cb0-209d-428f-a431-d33cce240e43.png" alt="Senelec" className="w-12 h-12" />
+            </div>
           </div>
           <CardTitle className="text-2xl font-bold text-gray-900">
-            Senelec Client
+            Senelec Customer Care
           </CardTitle>
           <CardDescription>
             {step === 'phone' 
@@ -109,7 +111,7 @@ const AuthOTP = ({ onAuthSuccess }: AuthOTPProps) => {
               <Button 
                 onClick={handleSendOTP}
                 disabled={loading}
-                className="w-full bg-blue-600 hover:bg-blue-700"
+                className="w-full bg-gradient-to-r from-purple-600 to-orange-500 hover:from-purple-700 hover:to-orange-600"
               >
                 {loading ? 'Envoi en cours...' : 'Recevoir le code'}
               </Button>
@@ -137,7 +139,7 @@ const AuthOTP = ({ onAuthSuccess }: AuthOTPProps) => {
               <Button 
                 onClick={handleVerifyOTP}
                 disabled={loading}
-                className="w-full bg-blue-600 hover:bg-blue-700"
+                className="w-full bg-gradient-to-r from-purple-600 to-orange-500 hover:from-purple-700 hover:to-orange-600"
               >
                 {loading ? 'Vérification...' : 'Vérifier le code'}
               </Button>
