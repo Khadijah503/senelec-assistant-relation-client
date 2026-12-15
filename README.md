@@ -4,6 +4,22 @@
 
 Maquette interactive présentée au hackathon de Senelec, le fournisseur d'électricité du Sénégal. Il montre le parcours d'un client qui signale une panne, de la connexion jusqu'au suivi de sa réclamation, avec un assistant qui comprend le texte et la voix.
 
+## Aperçu
+
+![Maquette mobile présentée au hackathon : connexion, assistant et suivi des réclamations.](docs/captures/cover.jpg)
+*Maquette mobile présentée au hackathon : connexion, assistant et suivi des réclamations.*
+
+<table><tr>
+<td width="33%" valign="top"><img src="docs/captures/1-connexion.jpg" alt="Connexion par numéro de téléphone et code reçu par SMS."><br><sub>Connexion par numéro de téléphone et code reçu par SMS.</sub></td>
+<td width="33%" valign="top"><img src="docs/captures/2-accueil.jpg" alt="Accueil : dépôt d’une réclamation en un geste, accès à l’assistant."><br><sub>Accueil : dépôt d’une réclamation en un geste, accès à l’assistant.</sub></td>
+<td width="33%" valign="top"><img src="docs/captures/3-assistant.jpg" alt="Assistant multilingue (français, wolof, anglais). Dans la maquette, les réponses sont simulées."><br><sub>Assistant multilingue (français, wolof, anglais). Dans la maquette, les réponses sont simulées.</sub></td>
+</tr><tr>
+<td width="33%" valign="top"><img src="docs/captures/4-reclamation.jpg" alt="Formulaire de réclamation : type de problème et description."><br><sub>Formulaire de réclamation : type de problème et description.</sub></td>
+<td width="33%" valign="top"><img src="docs/captures/5-suivi.jpg" alt="Suivi des réclamations avec priorité et statut (données de démonstration)."><br><sub>Suivi des réclamations avec priorité et statut (données de démonstration).</sub></td>
+</tr></table>
+
+Plus de détails sur le [portfolio](https://khadijah503.github.io/#/projet/senelec).
+
 ## Fonctionnalités
 
 - **Connexion par téléphone** avec un code à 6 chiffres reçu par SMS (OTP).
